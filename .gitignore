@@ -1,0 +1,9 @@
+.training-env/
+__pycache__/
+data/*.part
+data/*.jsonl
+data/source-inventory.json
+model/base/
+model/*.safetensors
+model/metrics.json
+model/*.tmp
