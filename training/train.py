@@ -186,7 +186,7 @@ def train(corpus, batch_size, epochs):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--corpus", type=Path, default=ROOT / "data" / "college-corpus.jsonl")
-    parser.add_argument("--epochs", type=int, default=2)
+    parser.add_argument("--epochs", type=int, default=1)
     parser.add_argument("--batch-size", type=int, default=4)
     arguments = parser.parse_args()
     train(arguments.corpus, arguments.batch_size, arguments.epochs)

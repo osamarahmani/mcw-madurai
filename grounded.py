@@ -93,8 +93,20 @@ class GroundedCorpus:
         candidates = self.search(question)
         if not candidates:
             return None
+
+        query = terms(question)
+        direct_matches = []
+        for passage in candidates:
+            title = terms(passage["title"])
+            if query <= title | terms(passage["heading"]):
+                direct_matches.append((len(query & title), passage))
+        if direct_matches:
+            best_title_match = max(score for score, _ in direct_matches)
+            candidates = [passage for score, passage in direct_matches if score == best_title_match]
         if self.selector:
             selected = self.selector.select(question, candidates)
+            if selected is None and direct_matches:
+                selected = candidates[0]
         else:
             selected = candidates[0]
         if not selected:
